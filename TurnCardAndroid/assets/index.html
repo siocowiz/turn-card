@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0f13">
+<meta name="description" content="A one-minute teach and quick rulings for your board games.">
+<title>Turn Card · Game shelf</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="turncard-mark.png" type="image/png">
+<script defer src="shelf-search.js"></script>
+<script defer src="plays.js"></script>
+<script defer src="my-games.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header class="top"><div class="bar"><a class="brand" href="#" aria-label="Turn Card library"><img src="turncard-mark.png" alt=""><span class="brand-word">Turn <b>Card</b></span></a><div class="bar-actions"><button class="utility palette-toggle" type="button" id="palette-toggle" aria-label="Color palette" aria-haspopup="dialog" aria-controls="palette-dialog" title="Color palette"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3.8a8.2 8.2 0 1 0 0 16.4h1.2a1.65 1.65 0 0 0 1.25-2.75c-.67-.77-.2-1.97.83-2.08h2.1c1.9 0 2.95-1.38 2.95-3.2A8.3 8.3 0 0 0 12 3.8Z"/><path d="M7.5 11.2h.1M10.6 8.1h.1M15 8.5h.1M16.9 11.7h.1" stroke-width="2.7" stroke-linecap="round"/></svg></button><a class="utility" id="sync" href="update/">Updates</a></div></div></header>
+<main id="app" aria-live="polite"><p class="loading">Opening the game shelf…</p><noscript>Turn Card needs JavaScript to show your guides.</noscript></main>
+<dialog id="palette-dialog" class="palette-dialog" aria-labelledby="palette-title">
+<div class="palette-heading"><h2 id="palette-title">Color palette</h2><button class="utility" id="palette-done" type="button">Done</button></div>
+<div id="palette-options" class="palette-options"></div></dialog>
+<div id="notice" role="status" class="toast" hidden></div>
+</body></html>

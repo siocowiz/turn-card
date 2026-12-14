@@ -1,0 +1,513 @@
+[
+  {
+    "id": "puerto-rico-1897",
+    "name": "Puerto Rico 1897"
+  },
+  {
+    "id": "concordia",
+    "name": "Concordia"
+  },
+  {
+    "id": "concordia-salsa",
+    "name": "Concordia: Salsa",
+    "expansion": true
+  },
+  {
+    "id": "project-l",
+    "name": "Project L"
+  },
+  {
+    "id": "star-wars-the-deckbuilding-game-mandalorian-faction-pack",
+    "name": "Star Wars: The Deckbuilding Game – Mandalorian Faction Pack",
+    "expansion": true
+  },
+  {
+    "id": "botswana",
+    "name": "Botswana"
+  },
+  {
+    "id": "cafe-baras",
+    "name": "Café Baras"
+  },
+  {
+    "id": "bear-raid",
+    "name": "Bear Raid"
+  },
+  {
+    "id": "keep-the-heroes-out-underground-market",
+    "name": "Keep the Heroes Out!: Underground Market",
+    "accessory": true
+  },
+  {
+    "id": "keep-the-heroes-out-guild-masters-revenge",
+    "name": "Keep the Heroes Out!: Guild Master’s Revenge",
+    "expansion": true
+  },
+  {
+    "id": "shackleton-base-a-journey-to-the-moon",
+    "name": "Shackleton Base: A Journey to the Moon"
+  },
+  {
+    "id": "misfit-heroes",
+    "name": "Misfit Heroes"
+  },
+  {
+    "id": "invincible-the-card-game",
+    "name": "Invincible: The Card Game"
+  },
+  {
+    "id": "lorenzo-il-magnifico",
+    "name": "Lorenzo il Magnifico"
+  },
+  {
+    "id": "bus",
+    "name": "Bus",
+    "edition": "20th Anniversary Edition"
+  },
+  {
+    "id": "peanuts-talent-show",
+    "name": "Peanuts Talent Show!"
+  },
+  {
+    "id": "fliptoons",
+    "name": "FlipToons"
+  },
+  {
+    "id": "fliptoons-season-2",
+    "name": "FlipToons: Season 2"
+  },
+  {
+    "id": "ito",
+    "name": "ito"
+  },
+  {
+    "id": "gloomhaven-buttons-bugs",
+    "name": "Gloomhaven: Buttons & Bugs"
+  },
+  {
+    "id": "tiny-epic-galaxies",
+    "name": "Tiny Epic Galaxies"
+  },
+  {
+    "id": "steampunk-rally-fusion",
+    "name": "Steampunk Rally Fusion"
+  },
+  {
+    "id": "p-i",
+    "name": "P.I."
+  },
+  {
+    "id": "five-tribes-the-djinns-of-naqala",
+    "name": "Five Tribes: The Djinns of Naqala"
+  },
+  {
+    "id": "tulip-bubble",
+    "name": "Tulip Bubble"
+  },
+  {
+    "id": "cascadia",
+    "name": "Cascadia"
+  },
+  {
+    "id": "citizens-of-the-spark",
+    "name": "Citizens of the Spark"
+  },
+  {
+    "id": "eternal-decks",
+    "name": "Eternal Decks"
+  },
+  {
+    "id": "alien-frontiers",
+    "name": "Alien Frontiers",
+    "edition": "Edition X"
+  },
+  {
+    "id": "gwent-the-legendary-card-game",
+    "name": "Gwent: The Legendary Card Game"
+  },
+  {
+    "id": "hansa-teutonica",
+    "name": "Hansa Teutonica",
+    "edition": "Big Box"
+  },
+  {
+    "id": "res-arcana",
+    "name": "Res Arcana"
+  },
+  {
+    "id": "zenith",
+    "name": "Zenith"
+  },
+  {
+    "id": "the-white-castle",
+    "name": "The White Castle"
+  },
+  {
+    "id": "brass-birmingham",
+    "name": "Brass: Birmingham"
+  },
+  {
+    "id": "clans-of-caledonia",
+    "name": "Clans of Caledonia"
+  },
+  {
+    "id": "monkey-palace",
+    "name": "Monkey Palace"
+  },
+  {
+    "id": "star-wars-the-deckbuilding-game",
+    "name": "Star Wars: The Deckbuilding Game"
+  },
+  {
+    "id": "wingspan-pocket",
+    "name": "Wingspan Pocket"
+  },
+  {
+    "id": "the-lord-of-the-rings-fate-of-the-fellowship",
+    "name": "The Lord of the Rings: Fate of the Fellowship"
+  },
+  {
+    "id": "lost-cities",
+    "name": "Lost Cities"
+  },
+  {
+    "id": "el-grande",
+    "name": "El Grande"
+  },
+  {
+    "id": "the-search-for-lost-species",
+    "name": "The Search for Lost Species"
+  },
+  {
+    "id": "the-search-for-planet-x",
+    "name": "The Search for Planet X"
+  },
+  {
+    "id": "valeria-card-kingdoms",
+    "name": "Valeria: Card Kingdoms",
+    "edition": "Second Edition"
+  },
+  {
+    "id": "res-arcana-lux-et-tenebrae",
+    "name": "Res Arcana: Lux et Tenebrae",
+    "expansion": true
+  },
+  {
+    "id": "war-chest",
+    "name": "War Chest"
+  },
+  {
+    "id": "caper-europe",
+    "name": "Caper: Europe"
+  },
+  {
+    "id": "shallow-sea",
+    "name": "Shallow Sea"
+  },
+  {
+    "id": "aeons-end",
+    "name": "Aeon’s End"
+  },
+  {
+    "id": "yokohama",
+    "name": "Yokohama",
+    "edition": "Synapses edition"
+  },
+  {
+    "id": "orleans-trade-intrigue",
+    "name": "Orléans: Trade & Intrigue",
+    "expansion": true
+  },
+  {
+    "id": "orleans-invasion",
+    "name": "Orléans: Invasion",
+    "expansion": true
+  },
+  {
+    "id": "orleans",
+    "name": "Orléans"
+  },
+  {
+    "id": "kronologic-paris-1920",
+    "name": "Kronologic: Paris 1920"
+  },
+  {
+    "id": "apiary",
+    "name": "Apiary"
+  },
+  {
+    "id": "gold-country",
+    "name": "Gold Country"
+  },
+  {
+    "id": "the-quest-for-el-dorado",
+    "name": "The Quest for El Dorado",
+    "guide": "el-dorado"
+  },
+  {
+    "id": "lords-of-waterdeep-scoundrels-of-skullport",
+    "name": "Lords of Waterdeep: Scoundrels of Skullport",
+    "expansion": true
+  },
+  {
+    "id": "architects-of-the-west-kingdom",
+    "name": "Architects of the West Kingdom"
+  },
+  {
+    "id": "bomb-busters",
+    "name": "Bomb Busters"
+  },
+  {
+    "id": "codenames-philippine-edition",
+    "name": "Codenames: Philippine Edition"
+  },
+  {
+    "id": "radlands",
+    "name": "Radlands"
+  },
+  {
+    "id": "gizmos",
+    "name": "Gizmos"
+  },
+  {
+    "id": "cryptid",
+    "name": "Cryptid"
+  },
+  {
+    "id": "splendor-duel",
+    "name": "Splendor Duel"
+  },
+  {
+    "id": "the-lord-of-the-rings-duel-for-middle-earth",
+    "name": "The Lord of the Rings: Duel for Middle-earth"
+  },
+  {
+    "id": "magical-athlete",
+    "name": "Magical Athlete"
+  },
+  {
+    "id": "magical-athlete-second-wind",
+    "name": "Magical Athlete: Second Wind"
+  },
+  {
+    "id": "toy-battle",
+    "name": "Toy Battle"
+  },
+  {
+    "id": "jaipur",
+    "name": "Jaipur"
+  },
+  {
+    "id": "castle-combo",
+    "name": "Castle Combo"
+  },
+  {
+    "id": "flamecraft-duals",
+    "name": "Flamecraft Duals"
+  },
+  {
+    "id": "sky-team",
+    "name": "Sky Team"
+  },
+  {
+    "id": "wandering-towers",
+    "name": "Wandering Towers"
+  },
+  {
+    "id": "pan-am-the-game",
+    "name": "Pan Am: The Game"
+  },
+  {
+    "id": "space-base",
+    "name": "Space Base"
+  },
+  {
+    "id": "dice-forge",
+    "name": "Dice Forge"
+  },
+  {
+    "id": "dice-forge-rebellion",
+    "name": "Dice Forge: Rebellion",
+    "expansion": true
+  },
+  {
+    "id": "robinson-crusoe-adventures-on-the-cursed-island",
+    "name": "Robinson Crusoe: Adventures on the Cursed Island"
+  },
+  {
+    "id": "stardew-valley-the-board-game",
+    "name": "Stardew Valley: The Board Game"
+  },
+  {
+    "id": "clank-catacombs",
+    "name": "Clank! Catacombs"
+  },
+  {
+    "id": "harmonies",
+    "name": "Harmonies",
+    "guide": "harmonies"
+  },
+  {
+    "id": "bohnanza",
+    "name": "Bohnanza"
+  },
+  {
+    "id": "moon-colony-bloodbath",
+    "name": "Moon Colony Bloodbath"
+  },
+  {
+    "id": "super-motherload",
+    "name": "Super Motherload"
+  },
+  {
+    "id": "patchwork",
+    "name": "Patchwork"
+  },
+  {
+    "id": "modern-art",
+    "name": "Modern Art",
+    "edition": "Philippine Edition"
+  },
+  {
+    "id": "chinatown",
+    "name": "Chinatown",
+    "edition": "Chinese-language edition"
+  },
+  {
+    "id": "deep-sea-adventure-boost",
+    "name": "Deep Sea Adventure Boost"
+  },
+  {
+    "id": "kushi-express",
+    "name": "Kushi Express",
+    "edition": "Shop Closing edition"
+  },
+  {
+    "id": "kushi-express-grandmaster",
+    "name": "Kushi Express: Grandmaster",
+    "expansion": true
+  },
+  {
+    "id": "sherlock-13",
+    "name": "Sherlock 13"
+  },
+  {
+    "id": "space-base-the-emergence-of-shy-pluto",
+    "name": "Space Base: The Emergence of Shy Pluto",
+    "expansion": true
+  },
+  {
+    "id": "the-crew-mission-deep-sea",
+    "name": "The Crew: Mission Deep Sea"
+  },
+  {
+    "id": "star-wars-the-deckbuilding-game-rebels-empire-reinforcements-expansion",
+    "name": "Star Wars: The Deckbuilding Game – Rebels & Empire Reinforcements Expansion",
+    "expansion": true
+  },
+  {
+    "id": "duel-for-cardia",
+    "name": "Duel for Cardia"
+  },
+  {
+    "id": "sea-salt-paper",
+    "name": "Sea Salt & Paper"
+  },
+  {
+    "id": "flip-7",
+    "name": "Flip 7"
+  },
+  {
+    "id": "tacta",
+    "name": "Tacta"
+  },
+  {
+    "id": "the-white-castle-matcha",
+    "name": "The White Castle: Matcha",
+    "expansion": true
+  },
+  {
+    "id": "iki",
+    "name": "IKI: A Game of Edo Artisans"
+  },
+  {
+    "id": "res-arcana-duo",
+    "name": "Res Arcana Duo"
+  },
+  {
+    "id": "combo-creatures-the-quick-ones",
+    "name": "Combo Creatures: The Quick Ones"
+  },
+  {
+    "id": "combo-creatures-the-witty-ones",
+    "name": "Combo Creatures: The Witty Ones"
+  },
+  {
+    "id": "the-gang",
+    "name": "The Gang",
+    "edition": "Class A copy"
+  },
+  {
+    "id": "pond",
+    "name": "Pond",
+    "edition": "Brother Ming Games"
+  },
+  {
+    "id": "in-the-hall-of-the-mountain-king",
+    "name": "In the Hall of the Mountain King"
+  },
+  {
+    "id": "harvest",
+    "name": "Harvest"
+  },
+  {
+    "id": "parks-europe",
+    "name": "Parks: Europe"
+  },
+  {
+    "id": "lure",
+    "name": "Lure"
+  },
+  {
+    "id": "lure-deep-waters",
+    "name": "Lure: Deep Waters",
+    "expansion": true
+  },
+  {
+    "id": "high-society",
+    "name": "High Society"
+  },
+  {
+    "id": "honeypot",
+    "name": "Honeypot"
+  },
+  {
+    "id": "a-wild-venture",
+    "name": "A Wild Venture"
+  },
+  {
+    "id": "critter-kitchen",
+    "name": "Critter Kitchen"
+  },
+  {
+    "id": "survive-the-island",
+    "name": "Survive the Island"
+  },
+  {
+    "id": "rival-restaurants",
+    "name": "Rival Restaurants"
+  },
+  {
+    "id": "megaland",
+    "name": "Megaland"
+  },
+  {
+    "id": "creature-caravan",
+    "name": "Creature Caravan"
+  },
+  {
+    "id": "arboretum",
+    "name": "Arboretum",
+    "edition": "3rd Edition"
+  }
+]

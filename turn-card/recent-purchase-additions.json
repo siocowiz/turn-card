@@ -1,0 +1,91 @@
+[
+  {
+    "id": "the-white-castle-matcha",
+    "name": "The White Castle: Matcha",
+    "expansion": true
+  },
+  {
+    "id": "iki",
+    "name": "IKI: A Game of Edo Artisans"
+  },
+  {
+    "id": "res-arcana-duo",
+    "name": "Res Arcana Duo"
+  },
+  {
+    "id": "combo-creatures-the-quick-ones",
+    "name": "Combo Creatures: The Quick Ones"
+  },
+  {
+    "id": "combo-creatures-the-witty-ones",
+    "name": "Combo Creatures: The Witty Ones"
+  },
+  {
+    "id": "the-gang",
+    "name": "The Gang",
+    "edition": "Class A copy"
+  },
+  {
+    "id": "pond",
+    "name": "Pond",
+    "edition": "Brother Ming Games"
+  },
+  {
+    "id": "in-the-hall-of-the-mountain-king",
+    "name": "In the Hall of the Mountain King"
+  },
+  {
+    "id": "harvest",
+    "name": "Harvest"
+  },
+  {
+    "id": "parks-europe",
+    "name": "Parks: Europe"
+  },
+  {
+    "id": "lure",
+    "name": "Lure"
+  },
+  {
+    "id": "lure-deep-waters",
+    "name": "Lure: Deep Waters",
+    "expansion": true
+  },
+  {
+    "id": "high-society",
+    "name": "High Society"
+  },
+  {
+    "id": "honeypot",
+    "name": "Honeypot"
+  },
+  {
+    "id": "a-wild-venture",
+    "name": "A Wild Venture"
+  },
+  {
+    "id": "critter-kitchen",
+    "name": "Critter Kitchen"
+  },
+  {
+    "id": "survive-the-island",
+    "name": "Survive the Island"
+  },
+  {
+    "id": "rival-restaurants",
+    "name": "Rival Restaurants"
+  },
+  {
+    "id": "megaland",
+    "name": "Megaland"
+  },
+  {
+    "id": "creature-caravan",
+    "name": "Creature Caravan"
+  },
+  {
+    "id": "arboretum",
+    "name": "Arboretum",
+    "edition": "3rd Edition"
+  }
+]
