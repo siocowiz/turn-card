@@ -6,3 +6,5 @@ build/
 pass
 node_modules/
 .DS_Store
+
+/preview/

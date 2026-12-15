@@ -1,3 +1,13 @@
+# Turn Card v1.31 APKs
+
+**Back up your data first.** Install `Turn-Card-v1.31-TEST.apk` on Android 8 or later with an up-to-date Android System WebView. The app appears as Turn Card Night. You can install over the matching v1.29 or v1.30 test build without uninstalling.
+
+Turn Card Night installs alongside Turn Card and Turn Card TEST v1.28. To transfer data from either app, export a backup and open **Settings → Restore from file** in Turn Card Night.
+
+`Turn-Card-v1.31-unsigned.apk` is for release signing only. It requires the original production key before installation. Version code 32.
+
+---
+
 # Turn Card v1.28 APKs
 
 ## Turn-Card-v1.28-TEST.apk: try it on your phone now

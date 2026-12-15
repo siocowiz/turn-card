@@ -1,23 +1,196 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0d0f13">
-<meta name="description" content="A one-minute teach and quick rulings for your board games.">
-<title>Turn Card · Game shelf</title>
-<link rel="stylesheet" href="styles.css">
-<link rel="icon" href="turncard-mark.png" type="image/png">
-<script defer src="shelf-search.js"></script>
-<script defer src="plays.js"></script>
-<script defer src="my-games.js"></script>
-<script defer src="app.js"></script>
-</head>
-<body>
-<header class="top"><div class="bar"><a class="brand" href="#" aria-label="Turn Card library"><img src="turncard-mark.png" alt=""><span class="brand-word">Turn <b>Card</b></span></a><div class="bar-actions"><button class="utility palette-toggle" type="button" id="palette-toggle" aria-label="Color palette" aria-haspopup="dialog" aria-controls="palette-dialog" title="Color palette"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3.8a8.2 8.2 0 1 0 0 16.4h1.2a1.65 1.65 0 0 0 1.25-2.75c-.67-.77-.2-1.97.83-2.08h2.1c1.9 0 2.95-1.38 2.95-3.2A8.3 8.3 0 0 0 12 3.8Z"/><path d="M7.5 11.2h.1M10.6 8.1h.1M15 8.5h.1M16.9 11.7h.1" stroke-width="2.7" stroke-linecap="round"/></svg></button><a class="utility" id="sync" href="update/">Updates</a></div></div></header>
-<main id="app" aria-live="polite"><p class="loading">Opening the game shelf…</p><noscript>Turn Card needs JavaScript to show your guides.</noscript></main>
-<dialog id="palette-dialog" class="palette-dialog" aria-labelledby="palette-title">
-<div class="palette-heading"><h2 id="palette-title">Color palette</h2><button class="utility" id="palette-done" type="button">Done</button></div>
-<div id="palette-options" class="palette-options"></div></dialog>
-<div id="notice" role="status" class="toast" hidden></div>
-</body></html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>Turn Card · Share</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main id="app">
+      <header>
+        <button id="brand" aria-label="Turn Card home">
+          <svg xmlns="http://www.w3.org/2000/svg" width="539" height="100" viewBox="0 0 539 100">
+            <g transform="translate(0 0) rotate(0) scale(1)">
+              <g transform="translate(50 50) rotate(0) scale(1)">
+                <g transform="translate(0 0) rotate(0) scale(1)">
+                  <path
+                    d="M-48 -5V-35Q-48 -48 -35 -48H-5L18 -25H-25Z"
+                    fill="#CBF85B"
+                    stroke="none"
+                    stroke-width="1"
+                    stroke-linejoin="round"
+                    stroke-linecap="round"
+                  />
+                </g>
+                <g transform="translate(0 0) rotate(90) scale(1)">
+                  <path
+                    d="M-48 -5V-35Q-48 -48 -35 -48H-5L18 -25H-25Z"
+                    fill="#CBF85B"
+                    stroke="none"
+                    stroke-width="1"
+                    stroke-linejoin="round"
+                    stroke-linecap="round"
+                  />
+                </g>
+                <g transform="translate(0 0) rotate(180) scale(1)">
+                  <path
+                    d="M-48 -5V-35Q-48 -48 -35 -48H-5L18 -25H-25Z"
+                    fill="#CBF85B"
+                    stroke="none"
+                    stroke-width="1"
+                    stroke-linejoin="round"
+                    stroke-linecap="round"
+                  />
+                </g>
+                <g transform="translate(0 0) rotate(270) scale(1)">
+                  <path
+                    d="M-48 -5V-35Q-48 -48 -35 -48H-5L18 -25H-25Z"
+                    fill="#CBF85B"
+                    stroke="none"
+                    stroke-width="1"
+                    stroke-linejoin="round"
+                    stroke-linecap="round"
+                  />
+                </g>
+                <circle cx="0" cy="0" r="14" fill="#CBF85B" />
+              </g>
+              <g transform="translate(115 0) rotate(0) scale(1)">
+                <path
+                  transform="translate(0.0 87) scale(0.053 -0.053)"
+                  d="M788 0Q676 -21 568.5 -18.5Q461 -16 376.5 19.5Q292 55 248 134Q208 208 206.0 284.5Q204 361 204 458V1380H476V474Q476 411 477.5 360.5Q479 310 498 280Q534 223 613.0 218.0Q692 213 788 226ZM20 870V1080H788V870Z"
+                  fill="currentColor"
+                />
+                <path
+                  transform="translate(43.0625 87) scale(0.053 -0.053)"
+                  d="M542 -32Q415 -32 335.0 11.0Q255 54 210.5 120.0Q166 186 147.0 257.5Q128 329 124.0 388.0Q120 447 120 474V1080H396V570Q396 533 400.0 475.5Q404 418 425.0 360.0Q446 302 493.5 263.0Q541 224 628 224Q663 224 703.0 235.0Q743 246 778.0 277.5Q813 309 835.5 370.5Q858 432 858 532L1014 458Q1014 330 962.0 218.0Q910 106 805.5 37.0Q701 -32 542 -32ZM892 0V358H858V1080H1132V0Z"
+                  fill="currentColor"
+                />
+                <path
+                  transform="translate(106.4765625 87) scale(0.053 -0.053)"
+                  d="M140 0V1080H380V816L354 850Q375 906 410.0 952.0Q445 998 496 1028Q535 1052 581.0 1065.5Q627 1079 676.0 1082.5Q725 1086 774 1080V826Q729 840 669.5 835.5Q610 831 562 808Q514 786 481.0 749.5Q448 713 431.0 663.5Q414 614 414 552V0Z"
+                  fill="currentColor"
+                />
+                <path
+                  transform="translate(145.1484375 87) scale(0.053 -0.053)"
+                  d="M876 0V510Q876 547 872.0 604.5Q868 662 847.0 720.0Q826 778 778.5 817.0Q731 856 644 856Q609 856 569.0 845.0Q529 834 494.0 802.5Q459 771 436.5 710.0Q414 649 414 548L258 622Q258 750 310.0 862.0Q362 974 466.5 1043.0Q571 1112 730 1112Q857 1112 937.0 1069.0Q1017 1026 1061.5 960.0Q1106 894 1125.0 822.5Q1144 751 1148.0 692.0Q1152 633 1152 606V0ZM138 0V1080H380V722H414V0Z"
+                  fill="currentColor"
+                />
+                <path
+                  transform="translate(207.50390625 87) scale(0.053 -0.053)"
+                  d="M616 -30Q448 -30 328.0 45.0Q208 120 144.0 249.0Q80 378 80 540Q80 704 146.5 833.0Q213 962 334.0 1036.0Q455 1110 620 1110Q811 1110 940.5 1013.5Q1070 917 1106 750L834 678Q810 762 750.5 809.0Q691 856 616 856Q530 856 475.0 814.5Q420 773 394.0 701.5Q368 630 368 540Q368 399 430.5 311.5Q493 224 616 224Q708 224 756.0 266.0Q804 308 828 386L1106 328Q1060 156 932.0 63.0Q804 -30 616 -30Z"
+                  fill="currentColor"
+                />
+                <path
+                  transform="translate(263.2421875 87) scale(0.053 -0.053)"
+                  d="M440 -30Q324 -30 243.5 14.5Q163 59 121.5 133.5Q80 208 80 298Q80 373 103.0 435.0Q126 497 177.5 544.5Q229 592 316 624Q376 646 459.0 663.0Q542 680 647.0 695.5Q752 711 878 730L780 676Q780 772 734.0 817.0Q688 862 580 862Q520 862 455.0 833.0Q390 804 364 730L118 808Q159 942 272.0 1026.0Q385 1110 580 1110Q723 1110 834.0 1066.0Q945 1022 1002 914Q1034 854 1040.0 794.0Q1046 734 1046 660V0H808V222L842 176Q763 67 671.5 18.5Q580 -30 440 -30ZM498 184Q573 184 624.5 210.5Q676 237 706.5 271.0Q737 305 748 328Q769 372 772.5 430.5Q776 489 776 528L856 508Q735 488 660.0 474.5Q585 461 539.0 450.0Q493 439 458 426Q418 410 393.5 391.5Q369 373 357.5 351.0Q346 329 346 302Q346 265 364.5 238.5Q383 212 417.0 198.0Q451 184 498 184Z"
+                  fill="currentColor"
+                />
+                <path
+                  transform="translate(321.0390625 87) scale(0.053 -0.053)"
+                  d="M140 0V1080H380V816L354 850Q375 906 410.0 952.0Q445 998 496 1028Q535 1052 581.0 1065.5Q627 1079 676.0 1082.5Q725 1086 774 1080V826Q729 840 669.5 835.5Q610 831 562 808Q514 786 481.0 749.5Q448 713 431.0 663.5Q414 614 414 552V0Z"
+                  fill="currentColor"
+                />
+                <path
+                  transform="translate(358.65234375 87) scale(0.053 -0.053)"
+                  d="M578 -30Q429 -30 317.0 45.0Q205 120 142.5 249.0Q80 378 80 540Q80 705 143.5 833.5Q207 962 322.0 1036.0Q437 1110 592 1110Q746 1110 851.0 1035.0Q956 960 1010.0 831.0Q1064 702 1064 540Q1064 378 1009.5 249.0Q955 120 847.0 45.0Q739 -30 578 -30ZM622 212Q713 212 767.5 253.0Q822 294 846.0 368.0Q870 442 870 540Q870 638 846.0 712.0Q822 786 769.5 827.0Q717 868 632 868Q541 868 482.5 823.5Q424 779 396.0 704.5Q368 630 368 540Q368 449 395.0 374.5Q422 300 478.0 256.0Q534 212 622 212ZM870 0V740H836V1440H1110V0Z"
+                  fill="currentColor"
+                />
+              </g>
+            </g>
+          </svg>
+        </button>
+        <div class="tools">
+          <button class="round" id="find" aria-label="Search library"></button>
+          <button class="round" id="prefs" aria-label="Settings"></button>
+        </div>
+      </header>
+      <div id="tableBar">
+        <button id="filter" aria-label="Filter games"></button>
+        <button id="unfilter" class="round" aria-label="Clear game night" hidden></button>
+        <button id="pick"></button>
+      </div>
+      <section id="home">
+        <div id="glow"></div>
+        <div id="feature">
+          <div
+            id="carousel"
+            tabindex="0"
+            role="region"
+            aria-roledescription="carousel"
+            aria-label="Featured games. Swipe or use arrow keys. Enter opens the selected guide."
+          ></div>
+          <div class="arrows">
+            <button class="round" aria-label="Previous game" id="prev"></button
+            ><button class="round" aria-label="Next game" id="next"></button>
+          </div>
+          <div class="pages" aria-hidden="true"></div>
+          <div class="hero">
+            <div aria-live="polite">
+              <h1 id="title"></h1>
+              <div class="meta" id="metadata"></div>
+            </div>
+            <div class="actions">
+              <button class="primary" id="open"></button><button class="save" id="favorite"></button
+              ><button class="round" id="options" aria-label="Game options"></button>
+            </div>
+          </div>
+        </div>
+        <div id="noPick" hidden>
+          <h2>No standalone matches</h2>
+          <p>Try more time or a different group size.</p>
+          <button class="primary" id="changeFilters">Edit filters</button>
+        </div>
+        <div id="returnSlot"></div>
+        <div id="rows"></div>
+        <details id="custom">
+          <summary>Customize shelves</summary>
+          <div id="organize"></div>
+        </details>
+      </section>
+      <section id="browse" hidden>
+        <div class="between">
+          <h1 id="sectionName">Library</h1>
+          <button class="round" id="add" aria-label="Add game"></button>
+        </div>
+        <div class="searchbar" id="queryRow" hidden>
+          <span id="searchIcon"></span
+          ><input
+            id="q"
+            placeholder="Find a game, edition or tag"
+            autocomplete="off"
+            aria-label="Search collection"
+          /><button class="round" id="clear" aria-label="Clear search"></button>
+        </div>
+        <div id="kinds" class="switches"></div>
+        <div class="between collectionTools">
+          <span id="count" class="label" aria-live="polite"></span
+          ><select id="shelves" aria-label="Browse categories"></select
+          ><select id="index" aria-label="Jump to letter"></select>
+        </div>
+        <div id="grid" class="grid"></div>
+        <div id="empty" class="empty"></div>
+      </section>
+      <section id="activity" hidden></section>
+      <nav aria-label="Navigation"></nav>
+    </main>
+    <section id="reader" hidden aria-label="Player aid">
+      <div id="guidebar"></div>
+      <div id="tabs" aria-label="Guide chapters"></div>
+      <div id="page" tabindex="-1"></div>
+    </section>
+    <dialog id="panel" aria-labelledby="panelTitle">
+      <div class="dialoghead">
+        <div class="label" id="panelTitle"></div>
+        <button class="round" id="closePanel" aria-label="Close"></button>
+      </div>
+      <div class="inside"></div>
+    </dialog>
+    <div role="status" id="toast" hidden></div>
+
+    <div id="loading" role="status"><span>Opening Turn Card…</span></div>
+    <script src="my-games.js"></script>
+    <script src="plays.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
