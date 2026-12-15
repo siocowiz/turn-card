@@ -1,6 +1,23 @@
-# Turn Card v1.31
+# Turn Card · Game night companion · 1.31
 
-Browse your games, share player aids and record plays on Android.
+Find a game for the people at the table, open its player aid and share the right chapter by QR code or link. When the last turn ends, log the players and scores. Turn Card keeps the history ready for your next game night.
+
+![Turn Card — More play. Fewer page flips.](docs/showcase/showcase.webp)
+
+**[Watch the 11-second preview](docs/showcase/preview.mp4?raw=true)**  ·  [View the full-size screens](docs/showcase/screens.webp)
+
+*Turn Card Night Android interface with a sample shelf drawn from the bundled covers.*
+
+Share a player aid with friends. Keep backups private, since they can contain your own player names, photos and notes.
+
+<details>
+<summary>App preview · three screens</summary>
+
+![Pick a game for tonight, then Browse the shelf, then Log a play in History](docs/showcase/screens.webp)
+
+</details>
+
+## Turn Card Night for Android
 
 - [Download Turn Card Night v1.31 for testing](apk/Turn-Card-v1.31-TEST.apk)
 - [Installation and signing](apk/README.md)
