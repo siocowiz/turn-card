@@ -19,12 +19,14 @@ Share a player aid with friends. Keep backups private, since they can contain yo
 
 ## Turn Card Night for Android
 
-- [Download Turn Card Night v1.31 for testing](apk/Turn-Card-v1.31-TEST.apk)
+In WizVault for Android, open **Updates → Check for updates**, then choose **Turn Card → Download & install**. If you already have v1.31, choose **Open**.
+
+- [Turn Card Night v1.31 stable release](https://github.com/siocowiz/turn-card/releases/tag/v1.31)
 - [Installation and signing](apk/README.md)
 - [Android source, build instructions and tests](TurnCardAndroid/README.md)
 - [Editable launcher artwork](TurnCardAndroid/design/Turn-Card.svg)
 
-Back up your data before updating. The test build updates Turn Card Night v1.29 and v1.30. It installs alongside the original Turn Card and the separate v1.28 test app.
+Back up your data before updating. The WizVault build updates Turn Card Night v1.29 and v1.30. It installs alongside the original Turn Card and the separate v1.28 test app.
 
 ## Browser preview
 

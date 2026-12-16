@@ -1,5 +1,7 @@
 # Turn Card v1.31 APKs
 
+**WizVault stable release** · Turn Card Night v1.31 (build 32) uses the same APK and Game Night test certificate as `Turn-Card-v1.31-TEST.apk`. The filename in the source tree reflects its original distribution. In WizVault, select **Updates → Check for updates**, then open **Turn Card**. The unsigned package is for the separate original app.
+
 **Back up your data first.** Install `Turn-Card-v1.31-TEST.apk` on Android 8 or later with an up-to-date Android System WebView. The app appears as Turn Card Night. You can install over the matching v1.29 or v1.30 test build without uninstalling.
 
 Turn Card Night installs alongside Turn Card and Turn Card TEST v1.28. To transfer data from either app, export a backup and open **Settings → Restore from file** in Turn Card Night.
