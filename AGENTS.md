@@ -1,5 +1,21 @@
 # Android app instructions
 
+## Cross-window sync
+
+For every edit, including a resumed task, use the latest GitHub default branch and the requested work branch. Recheck each app independently. Earlier chat messages can be stale.
+
+1. At the app root inspect the origin, branch, status and worktrees. Keep other people's edits intact. Use a separate clean worktree for concurrent work. Never discard changes, auto-stash, rewrite shared history or force-push.
+2. Obtain the current private `siocowiz/wizvault` branch `wizvault-2` as `WV` outside the app. Use the trusted session helper below. It fetches remote tips and only fast-forwards a clean checkout on its own branch. Check recent commits, open PRs, relevant branch changes, the current instructions and `HANDOFF.md` before editing. Compare the signed library version and any pending build with the source version. Preserve shipped features, designs, migrations and existing signing identities unless the requested change requires otherwise.
+
+```bash
+SYNC="$WV/android/tools/session.py"
+TICKET=$(python3 "$SYNC" start turn-card)
+```
+
+3. After testing, run `python3 "$SYNC" record "$TICKET" --changes "$CHANGES" --decisions "$DECISIONS" --tests "$TESTS" --status "$STATUS" --next "$NEXT"` using factual, repository-safe summaries. Review and include the appended root handoff with the work in the same commit or PR. Keep older entries and any project-specific handoff up to date. Never copy confidential data, credentials or private release details into the log.
+4. After committing, run `python3 "$SYNC" check "$TICKET"` immediately before a normal push or PR. If the remote, branch, live build or queue moved, preserve your work, compare both histories, integrate compatible changes, recheck versions, resolve overlapping decisions and retest. Restart from a fresh base. Never overwrite another window's work. Verify the resulting remote commit and only submit the exact tested revision for release.
+5. If the helper is unavailable, perform the equivalent Git, GitHub and private catalog checks manually and append the same handoff. If a required check fails, keep work isolated and report what remains unverified. A new repository with no upstream can start with the starter and first handoff, then recheck the remote before its first push.
+
 ## WizVault 2 Android releases
 
 For each user-approved Android app update, include distribution to **WizVault 2** in the work unless the user opts out. Documentation-only edits, experiments and changes outside the Android product do not trigger a release.
