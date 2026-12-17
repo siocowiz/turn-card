@@ -22,3 +22,12 @@ Append one dated entry per change in the same commit or PR as the work. Include 
 - **Tests** — Guide compilation, unsigned Android build, shelf filtering and merge, storage rollback, signed guide checks, browser-based v1.28 and v1.29 upgrade simulations and existing export checks passed. Verified the current published APK against the catalog and checked the hosted sign-in route.
 - **Status** — Source candidate. Live backup and signed upgrade checks are pending. No APK submitted.
 - **Next** — Verify production storage permissions and recovery on trusted devices with sample data. Check the final signer, upgrade and refreshed listing before publishing.
+
+
+### 2026-12-17 05:37 UTC · based on `57c1ffe13ac6`
+
+- **Changes** — Documented the Game Night signer and distinguished the WizHub candidate from the stable download and the separate unsigned edition.
+- **Decisions** — Keep the published package and signing certificate. Keep the existing download in place.
+- **Tests** — Compared the Android package and certificate with the published version. The local database tests passed for account and app separation, read-only access, session blocks and revocation. Checked the live client registration and private storage configuration.
+- **Status** — WizHub service configured. Android release blocked pending an original-signer build.
+- **Next** — Use the original publisher to sign the candidate. Verify an in-place upgrade and backup recovery with sample data, then update and review the listing.

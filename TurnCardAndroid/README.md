@@ -1,4 +1,6 @@
-# Turn Card v1.31 for Android
+# Turn Card for Android
+
+**WizHub candidate** · Version 1.32 (build 33) adds optional backup of favorites and bookmarks. It awaits a signed upgrade test on the Game Night package `app.turncard.aid.gamenight`. Keep v1.31 installed until the new release is verified.
 
 **WizVault stable release** · Turn Card Night v1.31 (build 32) uses the same APK and Game Night test certificate as `Turn-Card-v1.31-TEST.apk`. The filename in the source tree reflects its original distribution. In WizVault, select **Updates → Check for updates**, then open **Turn Card**. The unsigned package is for the separate original app.
 
@@ -58,7 +60,7 @@ The project is based on siocowiz/turn-card v1.28. The public reader is deployed 
 - `content/compile_guides.py` checks the pinned verification key and the original signature of `content/bundled.turncard`. It compiles the catalog, per-game rules and media. The APK signature protects the packaged files. The app still verifies imported signed content updates on device in the background.
 - `assemble.py` stages the generated assets under a new build directory. Source files stay separate from generated files.
 
-Use Bash, Python 3.10+ with cryptography, zip, Java 21, Android API 35, Build Tools 35 and ECJ 3.39.0. Set `ANDROID_JAR` to the platform android.jar, `BUILD_TOOLS` to the build tools directory, `ECJ_JAR` to the compiler jar and `SIGNING_DIR` to a private folder containing a test-only turncard.p12 with alias turncard and a pass file. No private keys ship with the project. A new test key requires a separate installation. Run `bash build.sh`. Outputs appear under `build/`.
+Use Bash, Python 3.10+ with cryptography, zip, Java 21, Android API 35, Build Tools 35 and ECJ 3.39.0. Set `ANDROID_JAR` to the platform android.jar, `BUILD_TOOLS` to the build tools directory, `ECJ_JAR` to the compiler jar and `SIGNING_DIR` to the private folder containing the original Game Night `turncard.p12` with alias `turncard` and its `pass` file. The build checks the signing certificate against the published Game Night edition. Keep the original signing files outside the repository. The unsigned output targets a different package and cannot update Game Night. Run `bash build.sh`. Outputs appear under `build/`.
 
 ## Verification
 
