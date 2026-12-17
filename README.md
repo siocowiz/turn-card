@@ -1,5 +1,13 @@
 # Turn Card · Game night companion · 1.31
 
+## WizHub for Android · 1.32 (build 33) · candidate
+
+In Settings, use WizHub for favorites and bookmarks in built-in guides. Choose Restore from file after downloading. Missing items are added without replacing local positions. Plays, custom games, photos, notes and names stay local.
+
+Sign-in and uploads are optional. Each app has one encrypted backup per account. Keep a separate local export and the password. The upload limit is 48 MiB. Downloaded JSON is readable on the phone, so keep it private and remove it after import.
+
+This source update is awaiting release checks. Keep the installed app and its data.
+
 Find a game for the people at the table, open its player aid and share the right chapter by QR code or link. When the last turn ends, log the players and scores. Turn Card keeps the history ready for your next game night.
 
 ![Turn Card — More play. Fewer page flips.](docs/showcase/showcase.webp)
