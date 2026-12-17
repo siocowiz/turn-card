@@ -68,8 +68,9 @@ async function restoreData(f) {
     if (f.size > 8388608) throw Error('Choose a Turn Card backup under 8 MB.');
     const text = await f.text(),
       mem = buffer();
+    const input = JSON.parse(text);
+    if (input?.format === 'turn-card-shelf-v1') return restoreShelf(input);
     const res = P.restore(mem, text),
-      input = JSON.parse(text),
       own = M.restore(mem, input.games),
       photos = M.restoreCovers(mem, input.covers);
     const next = {
@@ -304,6 +305,13 @@ function preferences() {
     db.awake = e.target.checked;
     flushProgress();
   };
+  if (native?.wizHub) {
+    const cloud = document.createElement('button');
+    cloud.className = 'menuRow';
+    cloud.textContent = 'WizHub · Favorites and bookmarks';
+    cloud.onclick = openShelfCopy;
+    $('#export').before(cloud);
+  }
   $('#export').onclick = backup;
   $('#restore').onclick = restoreChoose;
   $('#syncPack').onclick = () => native.sync();

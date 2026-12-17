@@ -80,6 +80,11 @@ public final class MainActivity extends Activity {
   public final class Actions {
 
     @JavascriptInterface
+    public void wizHub(String data) {
+      runOnUiThread(() -> app.wizhub.mobile.WizHub.open(MainActivity.this, data));
+    }
+
+    @JavascriptInterface
     public void appearance(String name) {
       final int color;
       final boolean dark;

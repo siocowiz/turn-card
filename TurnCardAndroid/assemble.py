@@ -14,6 +14,7 @@ MODULES = [
     "reader",
     "init",
     "storage",
+    "wizhub",
     "shelf",
     "carousel",
     "preferences",

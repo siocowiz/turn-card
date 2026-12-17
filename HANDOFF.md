@@ -29,3 +29,12 @@ Append one dated entry per change in the same commit or PR as the work. Include 
 - **Checks** — Reviewed the signing instructions and build path. No new production APK in this commit.
 - **Status** — The existing signed download stays in place pending verification of the coordinated release.
 - **Next** — Keep this workflow during merges. Reject temporary signing identities and verify the signed library before reporting a new release.
+
+
+### 2026-12-17 14:52 UTC · based on `a7af918d6c5e`
+
+- **Changes** — Turn Card now shows the same two cards in the app and on your launcher. Your saved games, bookmarks and optional WizHub shelf backup remain available.
+- **Decisions** — Keep installed data and the current package and signing identity. Reconcile the shipped WizHub client with main and reuse both paths of the existing Android launcher.
+- **Tests** — Packaged interface opened in Chromium. Both launcher paths verified in the APK. 121 titles, game selection, sharing and saved shelf tests passed. Checked phone captures, theme variants and small screen. Migration, saved players, storage rollback, WizHub merge and repeat restore passed.
+- **Status** — Unsigned candidate tested. Signed publication and Android in-place install pending.
+- **Next** — Verify signed catalog, APK and in-place update. Check on an Android phone before reporting a release.

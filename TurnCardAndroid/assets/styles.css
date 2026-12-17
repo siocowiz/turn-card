@@ -1927,8 +1927,7 @@ dialog,
 .light nav button[aria-current='page'] {
   color: var(--positive);
 }
-.light #brand svg path[fill='#CBF85B'],
-.light #brand svg circle {
+.light #brand svg path[fill='#CBF85B'] {
   fill: #36600d;
 }
 .light .wash {
