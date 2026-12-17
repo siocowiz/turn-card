@@ -21,7 +21,7 @@ TICKET=$(python3 "$SYNC" start turn-card)
 For each user-approved Android app update, include distribution to **WizVault** in the work unless the user opts out. Documentation-only edits, experiments and changes outside the Android product do not trigger a release.
 
 1. Preserve the existing app ID, signing identity and user data. Check the current signed production catalog in the owner's private WizVault repository, branch `android-library-v2`. Increase Android `versionCode` above the published and source builds. Set a meaningful version name and write concise user-facing release notes. Run this project's tests and upgrade checks.
-2. Keep private staging files out of the public repository. Use the signed installable release, never an unsigned APK. Update the listing description, actual icon, screenshots and preview when the experience changes. Use sample data and identify any media that could not be refreshed.
+2. Keep private staging files out of the public repository. Send unsigned candidates only to the private WizVault queue. Distribute only verified signed releases. Update the listing description, actual icon, screenshots and preview when the experience changes. Use sample data and identify any media that could not be refreshed.
 3. Once the tested source is on `main`, use a clean checkout of that exact commit. Clone `siocowiz/wizvault` branch `main` into a separate private folder. Set `WV` to that checkout, `ANDROID_HOME` to the SDK with Android 35 build tools and `NOTES` to the release notes. Set `APK` to the full release APK for `app.turncard.aid.gamenight` aligned and unsigned for the central signer. Run from the app repository root.
 
 ```bash

@@ -21,3 +21,11 @@ Append one dated entry per change in the same commit or PR as the work. Include 
 - **Checks** — Reviewed the signed catalog, remote branch, queue and guide changes. No application code or device changes in this commit.
 - **Status** — Documentation only. This entry does not indicate a release.
 - **Next** — Check the live version and any pending request with the session helper before building.
+
+### 2026-12-17 · Signing workflow from `259ff7d2022a`
+
+- **Changes** — Clarified the private unsigned submission and signed distribution rules.
+- **Decisions** — Keep the existing app package and use the owner-approved certificate in WizVault.
+- **Checks** — Reviewed the signing instructions and build path. No new production APK in this commit.
+- **Status** — The existing signed download stays in place pending verification of the coordinated release.
+- **Next** — Keep this workflow during merges. Reject temporary signing identities and verify the signed library before reporting a new release.
