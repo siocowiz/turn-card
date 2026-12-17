@@ -13,3 +13,11 @@ Append one dated entry per change in the same commit or PR as the work. Include 
 - **Checks** — Reviewed the repository state and release instructions. No device tests were performed for this documentation change.
 - **Status** — Use the public README and the build configuration for this edition. Keep private release information out of this repository.
 - **Next** — Compare the latest commits and open work with this snapshot before the next edit. Record tests and outstanding tasks with the change.
+
+### 2026-12-17 · WizVault coordination from `77fb55ddf8fb`
+
+- **Changes** — Corrected the publisher checkout and signing instructions for concurrent Codex sessions.
+- **Decisions** — Preserve `app.turncard.aid.gamenight` and the central certificate. Build 33 is reserved for the coordinated transition until superseded in the signed library. Check the separate `wizhub-phase2` changes before editing login or backup.
+- **Checks** — Reviewed the signed catalog, remote branch, queue and guide changes. No application code or device changes in this commit.
+- **Status** — Documentation only. This entry does not indicate a release.
+- **Next** — Check the live version and any pending request with the session helper before building.
