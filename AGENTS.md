@@ -28,7 +28,7 @@ For each user-approved Android app update, include distribution to **WizVault** 
 python3 "$WV/android/tools/inbox.py" submit turn-card "$PWD" --unsigned-apk "$APK" --notes "$NOTES"
 ```
 
-The submission enters a private queue. Check the actual signed download separately. A queued request does not prove that a signing host is available. Never create a fallback key, change certificate pins, publish a private artifact here, or put passwords, tokens or signing files in Git or chat. If the build, signing or access fails, keep the previous release and explain the blocker. Report the version, build and actual state (queued, verified live, or blocked). Only claim it is downloadable after the signed catalog and remote APK match.
+The submission enters a private queue. Check the actual signed download separately. Then start the signing run with `gh workflow run sign-publish.yml -R siocowiz/wizvault -f publish=true` (it also runs by itself every 4 hours) and read the run summary for Live or Held. A queued request is not a release. Do not push to `main` between submitting and publishing, because the publisher holds a build whose source commit is no longer the head of `main`. Never create a fallback key, change certificate pins, publish a private artifact here, or put passwords, tokens or signing files in Git or chat. If the build, signing or access fails, keep the previous release and explain the blocker. Report the version, build and actual state (queued, verified live, or blocked). Only claim it is downloadable after the signed catalog and remote APK match.
 
 ## Release checks for WizVault
 
@@ -38,6 +38,6 @@ The submit command above starts private listing preparation when --listing is om
 
 ## Signing and simultaneous updates
 
-Use the matching entry in WizVault main's `android/signers.json`. The owner has already set up these identities. Keep the private backup and its password exclusively with the owner. Never ask for a key choice or use a temporary, debug or fallback key. Do not distribute an APK from another workflow as a WizVault release. For a signing request use the current central instructions in `android/owner/README.md`.
+Use the matching entry in WizVault main's `android/signers.json`. The owner has already set up these identities. Keep the private backup and its password exclusively with the owner. Never ask for a key choice or use a temporary, debug or fallback key. Do not distribute an APK from another workflow as a WizVault release. Signing runs in the "Sign and publish app updates" GitHub Actions workflow in WizVault. Follow the root `AGENTS.md` on WizVault main. Never ask the owner to sign anything, to run anything in Termux, or for a key, backup or password.
 
 Before choosing a build number, run the shared version helper. It accounts for the first build reserved for the coordinated signing transition, including before it appears in the queue. Recheck the same session ticket before pushing. On any conflict preserve both changes, sync and retest.
