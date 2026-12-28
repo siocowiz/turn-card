@@ -47,3 +47,12 @@ Append one dated entry per change in the same commit or PR as the work. Include 
 - **Tests** — Android Java compile against test classes and local app checks passed. Device sign-in and upgrade remain unverified.
 - **Status** — Source candidate only. No signed release.
 - **Next** — Verify on Android with test accounts before release.
+
+
+### 2026-12-28 04:44 UTC · based on `3b76d95c871c`
+
+- **Changes** — Cobalt WizHub backup screen with a blue status panel, navy text and matching sign-in controls.
+- **Decisions** — Keep backup and consent behavior unchanged.
+- **Tests** — Android Java compilation passed against local test classes. Device rendering remains unverified.
+- **Status** — Review branch only.
+- **Next** — Check Android rendering and sign-in on a device before release.

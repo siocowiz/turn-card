@@ -49,9 +49,9 @@ public final class WizHub extends Activity {
       TextView text = new TextView(this);
       text.setGravity(Gravity.CENTER);
       text.setTextSize(19);
-      text.setTextColor(0xff15564b);
+      text.setTextColor(0xff1646db);
       text.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
-      text.setBackgroundColor(0xfff1f6f4);
+      text.setBackgroundColor(0xfff3f6fc);
       text.setText("Connecting to WizHub…");
       setContentView(text);
       Cloud.IO.execute(
@@ -91,9 +91,9 @@ public final class WizHub extends Activity {
     column.setOrientation(LinearLayout.VERTICAL);
     int p = (int) (20 * getResources().getDisplayMetrics().density);
     column.setPadding(p, p * 3, p, p * 3);
-    column.setBackgroundColor(0xfff1f6f4);
-    getWindow().setStatusBarColor(0xff15564b);
-    getWindow().setNavigationBarColor(0xff15564b);
+    column.setBackgroundColor(0xfff3f6fc);
+    getWindow().setStatusBarColor(0xff1646db);
+    getWindow().setNavigationBarColor(0xff1646db);
     scroll.addView(column);
     scroll.setFillViewport(true);
     setContentView(scroll);
@@ -131,7 +131,7 @@ public final class WizHub extends Activity {
     TextView v = new TextView(this);
     v.setText(s);
     v.setTextSize(size);
-    v.setTextColor(size >= 18 ? 0xff142f2b : 0xff435d59);
+    v.setTextColor(size >= 18 ? 0xff101d3b : 0xff50607b);
     v.setLineSpacing(dp(2), 1);
     v.setPadding(dp(3), dp(6), dp(3), dp(6));
     column.addView(v);
@@ -149,12 +149,12 @@ public final class WizHub extends Activity {
     btn.setAllCaps(false);
     btn.setTextSize(16);
     btn.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
-    btn.setTextColor(primary ? Color.WHITE : 0xff15564b);
+    btn.setTextColor(primary ? Color.WHITE : 0xff1646db);
     btn.setBackgroundTintList(null);
     btn.setBackground(
         new android.graphics.drawable.RippleDrawable(
-            android.content.res.ColorStateList.valueOf(0x33008576),
-            panel(primary ? 0xff15564b : Color.WHITE, 16),
+            android.content.res.ColorStateList.valueOf(0x332850ed),
+            panel(primary ? 0xff1646db : Color.WHITE, 16),
             null));
     btn.setElevation(dp(1));
     btn.setStateListAnimator(null);
@@ -216,6 +216,7 @@ public final class WizHub extends Activity {
     boolean connected = prefs.contains("session");
     boolean active = !Automatic.selection(this).isEmpty();
     TextView eyebrow = text("WIZHUB    /    " + MobileConfig.NAME, 13);
+    eyebrow.setTextColor(0xff1646db);
     eyebrow.setLetterSpacing(.09f);
     eyebrow.setTypeface(Typeface.DEFAULT_BOLD);
     text("WizHub backup", 30).setTypeface(Typeface.DEFAULT_BOLD);
@@ -225,7 +226,11 @@ public final class WizHub extends Activity {
                 ? "Checking WizHub…"
                 : "Not connected\nSign in to back up and restore across devices.",
             16);
-    status.setBackground(panel(0xffd9f1e6, 20));
+    android.graphics.drawable.GradientDrawable banner = panel(0xff1646db, 20);
+    banner.setOrientation(android.graphics.drawable.GradientDrawable.Orientation.TL_BR);
+    banner.setColors(new int[] {0xff1034b5, 0xff2457ee});
+    status.setBackground(banner);
+    status.setTextColor(Color.WHITE);
     status.setPadding(dp(18), dp(18), dp(18), dp(18));
     status.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
     text("What’s included", 18).setTypeface(Typeface.DEFAULT_BOLD);
