@@ -17,10 +17,22 @@ function shelfCopy(input, catalog) {
   return { format: input.format, pins, bookmarks };
 }
 
-function openShelfCopy() {
+function currentShelfCopy() {
   const file = shelfCopy({ format: 'turn-card-shelf-v1', pins: [...saved], bookmarks: db.bookmarks }, games);
   const empty = !file.pins.length && !Object.keys(file.bookmarks).length;
-  native.wizHub(empty || protectedSnapshot ? null : JSON.stringify(file));
+  return empty || protectedSnapshot ? null : JSON.stringify(file);
+}
+
+function openShelfCopy() {
+  native.wizHub(currentShelfCopy());
+}
+
+if (typeof window !== 'undefined' && window.setInterval) {
+  window.setInterval(() => {
+    if (document.hidden || !native?.backupSelection?.()) return;
+    const file = currentShelfCopy();
+    if (file) native.offerBackup('all', file);
+  }, 30000);
 }
 
 function restoreShelf(file) {

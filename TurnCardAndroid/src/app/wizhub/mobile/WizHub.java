@@ -1,6 +1,5 @@
 package app.wizhub.mobile;
 
-import static java.nio.charset.StandardCharsets.UTF_8;
 
 import android.app.*;
 import android.content.*;
@@ -17,6 +16,7 @@ import org.json.*;
 /** Private settings surface. Only the callback trampoline is exported. */
 public final class WizHub extends Activity {
   private static final boolean sealedProfile = MobileConfig.APP.equals("flipcard");
+  private static String scope = "all";
   private static String local;
   private String shown = Cloud.NONE, writer;
   private LinearLayout column;
@@ -48,7 +48,11 @@ public final class WizHub extends Activity {
       setIntent(new Intent());
       TextView text = new TextView(this);
       text.setGravity(Gravity.CENTER);
-      text.setText("Finishing your WizHub sign-in…");
+      text.setTextSize(19);
+      text.setTextColor(0xff15564b);
+      text.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+      text.setBackgroundColor(0xfff1f6f4);
+      text.setText("Connecting to WizHub…");
       setContentView(text);
       Cloud.IO.execute(
           () -> {
@@ -87,7 +91,9 @@ public final class WizHub extends Activity {
     column.setOrientation(LinearLayout.VERTICAL);
     int p = (int) (20 * getResources().getDisplayMetrics().density);
     column.setPadding(p, p * 3, p, p * 3);
-    column.setBackgroundColor(0xfff6faf7);
+    column.setBackgroundColor(0xfff1f6f4);
+    getWindow().setStatusBarColor(0xff15564b);
+    getWindow().setNavigationBarColor(0xff15564b);
     scroll.addView(column);
     scroll.setFillViewport(true);
     setContentView(scroll);
@@ -109,12 +115,25 @@ public final class WizHub extends Activity {
     super.onDestroy();
   }
 
+  private int dp(int value) {
+    return Math.round(value * getResources().getDisplayMetrics().density);
+  }
+
+  private android.graphics.drawable.GradientDrawable panel(int color, int radius) {
+    android.graphics.drawable.GradientDrawable shape =
+        new android.graphics.drawable.GradientDrawable();
+    shape.setColor(color);
+    shape.setCornerRadius(dp(radius));
+    return shape;
+  }
+
   TextView text(String s, int size) {
     TextView v = new TextView(this);
     v.setText(s);
     v.setTextSize(size);
-    v.setTextColor(0xff183d38);
-    v.setPadding(10, 12, 10, 18);
+    v.setTextColor(size >= 18 ? 0xff142f2b : 0xff435d59);
+    v.setLineSpacing(dp(2), 1);
+    v.setPadding(dp(3), dp(6), dp(3), dp(6));
     column.addView(v);
     return v;
   }
@@ -124,15 +143,30 @@ public final class WizHub extends Activity {
   }
 
   void button(String name, boolean allowWhenBusy, Runnable task) {
+    boolean primary = name.equals("Connect to WizHub") || name.equals("Turn on automatic backup");
     Button btn = new Button(this);
     btn.setText(name);
     btn.setAllCaps(false);
-    btn.setMinHeight((int) (52 * getResources().getDisplayMetrics().density));
+    btn.setTextSize(16);
+    btn.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+    btn.setTextColor(primary ? Color.WHITE : 0xff15564b);
+    btn.setBackgroundTintList(null);
+    btn.setBackground(
+        new android.graphics.drawable.RippleDrawable(
+            android.content.res.ColorStateList.valueOf(0x33008576),
+            panel(primary ? 0xff15564b : Color.WHITE, 16),
+            null));
+    btn.setElevation(dp(1));
+    btn.setStateListAnimator(null);
+    btn.setMinHeight(dp(52));
+    btn.setPadding(dp(14), dp(10), dp(14), dp(10));
+    LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1, -2);
+    params.topMargin = dp(9);
     btn.setOnClickListener(
         v -> {
           if (!busy || allowWhenBusy) task.run();
         });
-    column.addView(btn);
+    column.addView(btn, params);
   }
 
   interface Task {
@@ -177,63 +211,106 @@ public final class WizHub extends Activity {
 
   void show() {
     column.removeAllViews();
-    text("WizHub   /   " + MobileConfig.NAME, 15);
-    text("Private backup", 27).setTypeface(Typeface.DEFAULT_BOLD);
-    text(MobileConfig.INFO, 16);
-    status = text("Your data stays local until you choose to send it.", 15);
-    boolean connected = Cloud.prefs(this).contains("session");
-    button(
-        connected ? "Sign in again" : "Connect with Google",
-        () ->
-            run(
-                () -> {
-                  Uri uri = Uri.parse(Cloud.authorize());
-                  return () -> {
-                    status.setText("Finish sign-in in your browser.");
-                    try {
-                      startActivity(
-                          new Intent(Intent.ACTION_VIEW, uri)
-                              .addCategory(Intent.CATEGORY_BROWSABLE));
-                    } catch (ActivityNotFoundException e) {
-                      status.setText("Open a system browser to sign in.");
-                    }
-                  };
-                }));
-    if (connected) {
-      button("Refresh cloud status", this::show);
-      button(
-          "Sign out on this phone",
-          () ->
-              confirm(
-                  "Sign out?",
-                  "Stops transfers on this device. Use WizHub to disconnect the app everywhere.",
-                  () ->
-                      run(
-                          () -> {
-                            Cloud.login = null;
-                            Cloud.prefs(this).edit().clear().commit();
-                            return this::show;
-                          })));
+
+    SharedPreferences prefs = Cloud.prefs(this);
+    boolean connected = prefs.contains("session");
+    boolean active = !Automatic.selection(this).isEmpty();
+    TextView eyebrow = text("WIZHUB    /    " + MobileConfig.NAME, 13);
+    eyebrow.setLetterSpacing(.09f);
+    eyebrow.setTypeface(Typeface.DEFAULT_BOLD);
+    text("WizHub backup", 30).setTypeface(Typeface.DEFAULT_BOLD);
+    status =
+        text(
+            connected
+                ? "Checking WizHub…"
+                : "Not connected\nSign in to back up and restore across devices.",
+            16);
+    status.setBackground(panel(0xffd9f1e6, 20));
+    status.setPadding(dp(18), dp(18), dp(18), dp(18));
+    status.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
+    text("What’s included", 18).setTypeface(Typeface.DEFAULT_BOLD);
+    text(MobileConfig.INFO, 15);
+    if (!connected) {
+      text("Connecting won’t start automatic backup. You choose when to turn it on.", 15);
+      button("Connect to WizHub", this::connect);
+      button("Done", this::finish);
+      return;
     }
-    button("Done", this::finish);
-    if (connected)
-      run(
+    text("Automatic backup  ·  " + (active ? "On" : "Off"), 19).setTypeface(Typeface.DEFAULT_BOLD);
+    text(
+        "Checks for changes every 30 seconds while the app is open. WizHub keeps one backup."
+            + " Restore is manual.",
+        15);
+    if (active) {
+      String message = prefs.getString("notice", "");
+      if (!message.isEmpty()) text(message, 15);
+      button(
+          "Turn off automatic backup",
+          true,
           () -> {
-            Cloud cloud = new Cloud(this);
-            JSONObject row = cloud.load();
-            shown = Cloud.version(row);
-            writer = cloud.user;
-            String label =
-                row == null
-                    ? "No copy saved yet."
-                    : "Cloud copy · "
-                        + row.getString("updated_at").replace('T', ' ').substring(0, 16)
-                        + " UTC";
-            return () -> {
-              status.setText("Account " + writer.substring(0, 8) + " · " + label);
-              actions(row);
-            };
+            Automatic.stop(this);
+            if (busy) finish();
+            else show();
           });
+    }
+    LinearLayout controls = column;
+    LinearLayout account = new LinearLayout(this);
+    account.setOrientation(LinearLayout.VERTICAL);
+    controls.addView(account);
+    column = account;
+    button("Refresh status", this::show);
+    button("Sign in again", this::connect);
+    button(
+        "Sign out",
+        () ->
+            confirm(
+                "Sign out on this phone?",
+                "Automatic backup will stop. Your existing backup stays in WizHub.",
+                () ->
+                    run(
+                        () -> {
+                          Automatic.stop(this);
+                          Cloud.login = null;
+                          Cloud.prefs(this).edit().clear().commit();
+                          return this::show;
+                        })));
+    button("Done", this::finish);
+    column = controls;
+    run(
+        () -> {
+          Cloud cloud = new Cloud(this);
+          JSONObject row = cloud.load();
+          shown = Cloud.version(row);
+          writer = cloud.user;
+          String label =
+              row == null
+                  ? "No backup yet"
+                  : "Last backup · "
+                      + row.getString("updated_at").replace('T', ' ').substring(0, 16)
+                      + " UTC";
+          return () -> {
+            status.setText("Connected  ·  " + writer.substring(0, 8) + "\n" + label);
+            column.removeView(account);
+            actions(row);
+            column.addView(account);
+          };
+        });
+  }
+
+  void connect() {
+    run(
+        () -> {
+          Uri uri = Uri.parse(Cloud.authorize());
+          return () -> {
+            status.setText("Finish sign-in in your browser.");
+            try {
+              startActivity(
+                  new Intent(Intent.ACTION_VIEW, uri).addCategory(Intent.CATEGORY_BROWSABLE));
+            } catch (ActivityNotFoundException e) {
+              status.setText("Open a system browser to sign in.");
+            }
+          };
+        });
   }
 
   private Cloud current() throws Exception {
@@ -243,40 +320,28 @@ public final class WizHub extends Activity {
   }
 
   void actions(JSONObject row) {
-    if (local != null) {
-      if (sealedProfile) {
-        button(
-            "Upload encrypted profile",
-            () ->
-                confirm(
-                    "Save this profile?",
-                    "This replaces your previous FlipCard copy. Keep the profile backup password"
-                        + " separately.",
-                    () ->
-                        run(
-                            () -> {
-                              String data = local;
-                              if (data == null || !data.startsWith("FC3."))
-                                throw new Cloud.Problem("Create a new encrypted profile first.");
-                              current().upload(data.getBytes(UTF_8), shown);
-                              return this::show;
-                            })));
-      } else {
-        button("Encrypt and upload", () -> password(true));
-      }
+    SharedPreferences pref = Cloud.prefs(this);
+    boolean active = !Automatic.selection(this).isEmpty();
+    if (active && !shown.equals(pref.getString("expected", ""))) {
+      text(
+          "Backup paused. The cloud copy changed. Review it before turning automatic backup off and"
+              + " on again.",
+          16);
     }
+    if (!active && local != null) {
+      button("Turn on automatic backup", () -> password(true, true));
+      button("Back up now", () -> password(true));
+    } else if (!active) text("Save a game or bookmark to start.", 15);
     if (row != null)
       button(
-          "Download for restore",
+          "Restore backup",
           () -> {
             if (sealedProfile) fetch(null);
             else password(false);
           });
-    text(
-        "Manage access, read-only mode and sessions in WizHub. Never uninstall to fix an update.",
-        14);
+    text("Manage connected apps and permissions in WizHub.", 14);
     button(
-        "Open WizHub",
+        "Manage WizHub account",
         () -> {
           try {
             startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(Cloud.HOST + "/")));
@@ -287,16 +352,23 @@ public final class WizHub extends Activity {
   }
 
   void password(boolean upload) {
+    password(upload, false);
+  }
+
+  void password(boolean upload, boolean enable) {
     EditText field = new EditText(this);
     field.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
     field.setHint("At least 12 characters");
     new AlertDialog.Builder(this)
-        .setTitle(upload ? "Replace cloud backup?" : "Unlock backup")
+        .setTitle(enable ? "Turn on automatic backup?" : upload ? "Back up now?" : "Unlock backup")
         .setMessage(
             upload
-                ? "This will replace the current cloud copy for this app. Choose a backup"
-                      + " passphrase. You will need it to restore on a new phone. Store it"
-                      + " separately."
+                ? (enable
+                        ? "This phone will remember your passphrase using Android Keystore. "
+                        : "")
+                    + "This replaces the current WizHub backup. Choose a backup"
+                    + " passphrase. You will need it to restore on a new phone. Store it"
+                    + " separately."
                 : "Save the unlocked JSON in a private folder, then import it in the app. Protect"
                     + " or remove that file after use.")
         .setView(field)
@@ -338,11 +410,7 @@ public final class WizHub extends Activity {
                         String data = local;
                         run(
                             () -> {
-                              current()
-                                  .upload(
-                                      Archive.crypt(
-                                          true, data.getBytes(UTF_8), pass, MobileConfig.APP),
-                                      shown);
+                              Automatic.first(this, current(), data, scope, pass, shown, enable);
                               return this::show;
                             });
                       })

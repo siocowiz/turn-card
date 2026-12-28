@@ -130,7 +130,7 @@ with sync_playwright() as pw:
     c("nav button:last-child")
     shot("History")
     c("#prefs")
-    p.get_by_text("WizHub · Favorites and bookmarks", exact=True).click()
+    p.get_by_text("WizHub backup", exact=True).click()
     cloud = json.loads(ev("calls.wizHub[0]"))
     assert set(cloud) == {"format", "pins", "bookmarks"}
     assert "Mia" not in json.dumps(cloud) and cloud["bookmarks"]

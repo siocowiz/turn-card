@@ -308,7 +308,7 @@ function preferences() {
   if (native?.wizHub) {
     const cloud = document.createElement('button');
     cloud.className = 'menuRow';
-    cloud.textContent = 'WizHub · Favorites and bookmarks';
+    cloud.textContent = 'WizHub backup';
     cloud.onclick = openShelfCopy;
     $('#export').before(cloud);
   }

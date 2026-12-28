@@ -38,3 +38,12 @@ Append one dated entry per change in the same commit or PR as the work. Include 
 - **Tests** — Packaged interface opened in Chromium. Both launcher paths verified in the APK. 121 titles, game selection, sharing and saved shelf tests passed. Checked phone captures, theme variants and small screen. Migration, saved players, storage rollback, WizHub merge and repeat restore passed.
 - **Status** — Unsigned candidate tested. Signed publication and Android in-place install pending.
 - **Next** — Verify signed catalog, APK and in-place update. Check on an Android phone before reporting a release.
+
+
+### 2026-12-28 02:00 UTC · based on `63e9d2cc0f61`
+
+- **Changes** — Shared WizHub backup page and opt-in foreground backups with revision checks.
+- **Decisions** — Keep existing restore behavior and require explicit consent before automatic transfers.
+- **Tests** — Android Java compile against test classes and local app checks passed. Device sign-in and upgrade remain unverified.
+- **Status** — Source candidate only. No signed release.
+- **Next** — Verify on Android with test accounts before release.

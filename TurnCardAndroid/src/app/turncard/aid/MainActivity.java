@@ -80,6 +80,16 @@ public final class MainActivity extends Activity {
   public final class Actions {
 
     @JavascriptInterface
+    public String backupSelection() {
+      return app.wizhub.mobile.Automatic.selection(MainActivity.this);
+    }
+
+    @JavascriptInterface
+    public void offerBackup(String scope, String data) {
+      app.wizhub.mobile.Automatic.offer(MainActivity.this, scope, data);
+    }
+
+    @JavascriptInterface
     public void wizHub(String data) {
       runOnUiThread(() -> app.wizhub.mobile.WizHub.open(MainActivity.this, data));
     }
